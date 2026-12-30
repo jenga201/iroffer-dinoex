@@ -1,9 +1,9 @@
 FROM debian:stable-slim AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive
-# Pinned source: update URL and SHA256 together.
-ARG IROFFER_URL="https://iroffer.net/iroffer-dinoex-snap.tar.gz"
-ARG IROFFER_SHA256="83ef3aa28de2d9f959f4b9ceff3a2a3cb84f11870b6d3fbf67ba2790061d8d19"
+# Pinned source: the commit id is also the checksum of the content.
+ARG IROFFER_REPO="https://github.com/dinoex/iroffer-dinoex.git"
+ARG IROFFER_COMMIT="6237c7890fd57cddc9bd5df1cb9ad2b8846be099"
 ENV BUILD_ARGS="-curl -upnp -ruby"
 
 RUN set -eux; \
@@ -12,6 +12,7 @@ RUN set -eux; \
 	  ca-certificates \
 	  curl \
 	  gcc \
+	  git \
 	  libc-dev \
 	  libcurl4-openssl-dev \
 	  libminiupnpc-dev \
@@ -24,10 +25,11 @@ RUN set -eux; \
 
 WORKDIR /tmp/src
 RUN set -eux; \
-	curl -fsSL "${IROFFER_URL}" -o /tmp/iroffer-dinoex.tar.gz; \
-	echo "${IROFFER_SHA256}  /tmp/iroffer-dinoex.tar.gz" | sha256sum -c -; \
-	tar -xzf /tmp/iroffer-dinoex.tar.gz --strip-components=1 -C /tmp/src; \
-	rm -f /tmp/iroffer-dinoex.tar.gz
+	git init -q .; \
+	git fetch -q --depth 1 "${IROFFER_REPO}" "${IROFFER_COMMIT}"; \
+	git checkout -q FETCH_HEAD; \
+	test "$(git rev-parse HEAD)" = "${IROFFER_COMMIT}"; \
+	rm -rf .git
 
 RUN set -eux; \
 	chmod +x ./Configure; \

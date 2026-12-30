@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the env-var tables in entrypoint.sh, the ENV block in the
 Dockerfile, and the directive section of .env.example from the iroffer-dinoex
-source tree pinned by IROFFER_SHA256 in the Dockerfile.
+source tree pinned by IROFFER_COMMIT in the Dockerfile.
 
 Usage:
     ./scripts/gen_env_tables.py /path/to/iroffer-src [sample.config]
@@ -25,13 +25,13 @@ What it does:
       sample_info.json   - per-directive docs/examples from sample.config
                            (used to refresh .env.example)
 
-After changing the pinned snapshot (IROFFER_URL/IROFFER_SHA256), re-run this
+After changing the pinned commit (IROFFER_COMMIT), re-run this
 script, copy the generated blocks into entrypoint.sh/Dockerfile/.env.example,
 and commit.
 
 Known limitation: #ifdef tracking ignores #else/#elif branches (entries in an
 #else branch inherit the enclosing #if condition). Verified harmless for the
-tables in the pinned snapshot.
+tables in the pinned commit.
 """
 import json
 import re

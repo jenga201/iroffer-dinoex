@@ -181,6 +181,6 @@ docker compose down
 - `PORT_RANGE` must be `START-END` within 1-65535; `HTTP_PORT` within
   1-65535. Invalid values abort startup with an error.
 - The directive tables in `entrypoint.sh` were generated from the config
-  parser of the iroffer-dinoex snapshot pinned by `IROFFER_SHA256` in the
-  Dockerfile. After bumping the snapshot, regenerate the tables (see the
+  parser of the iroffer-dinoex commit pinned by `IROFFER_COMMIT` in the
+  Dockerfile. After bumping the commit, regenerate the tables (see the
   comment block in `entrypoint.sh`).

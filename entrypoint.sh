@@ -25,9 +25,9 @@ set -e
 #   HTTP_PORT        -> http_port    (IROFFER_HTTP_PORT wins if set)
 #
 # Tables below were generated from the config parse tables in
-# src/dinoex_config.c of the iroffer-dinoex snapshot pinned by
-# IROFFER_SHA256 in the Dockerfile. Regenerate with
-# scripts/gen_env_tables.py after changing the pinned snapshot.
+# src/dinoex_config.c of the iroffer-dinoex commit pinned by
+# IROFFER_COMMIT in the Dockerfile. Regenerate with
+# scripts/gen_env_tables.py after changing the pinned commit.
 # ---------------------------------------------------------------------------
 
 # Static in-container paths/user for deployment stability.
